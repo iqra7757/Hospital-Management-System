@@ -1,0 +1,314 @@
+﻿@model IEnumerable<LifeCare_HMS.Models.User>
+
+<style>
+    :root {
+        --color-primary: #2563eb;
+        --color-primary-light: #dbeafe;
+        --color-primary-dark: #1e40af;
+        --color-danger: #ef4444;
+        --color-danger-light: #fee2e2;
+        --color-success: #16a34a;
+        --color-success-light: #dcfce7;
+        --color-background: #f0f4f8;
+        --color-table-bg: #ffffff;
+        --color-border: #e2e8f0;
+        --color-text-primary: #1e293b;
+        --color-text-muted: #64748b;
+        --color-row-hover: #f0f9ff;
+        --radius: 14px;
+        --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        font-family: var(--font-family);
+        background: var(--color-background);
+    }
+
+    .table-container {
+        background: var(--color-table-bg);
+        border-radius: var(--radius);
+        box-shadow: 0 8px 16px rgb(37 99 235 / 0.15);
+        overflow-x: auto;
+        margin-top: 28px;
+        padding: 1.2rem 1rem;
+        border: 1.5px solid var(--color-border);
+    }
+
+    table.custom-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 16px;
+        font-size: 15px;
+        min-width: 800px;
+    }
+
+    .custom-table thead tr th {
+        text-align: left;
+        font-weight: 700;
+        color: var(--color-primary-dark);
+        text-transform: uppercase;
+        font-size: 13px;
+        padding: 18px 24px;
+        background-color: var(--color-primary-light);
+        border-radius: var(--radius) var(--radius) 0 0;
+        letter-spacing: 0.12em;
+        box-shadow: inset 0 -2px 0 0 var(--color-primary);
+    }
+
+    .custom-table tbody tr {
+        background: var(--color-table-bg);
+        box-shadow: 0 4px 10px rgb(37 99 235 / 0.07);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-radius: var(--radius);
+    }
+
+        .custom-table tbody tr:hover {
+            background-color: var(--color-row-hover);
+            box-shadow: 0 8px 24px rgb(37 99 235 / 0.3);
+            transform: translateY(-4px);
+        }
+
+        .custom-table tbody tr td {
+            padding: 18px 24px;
+            color: var(--color-text-primary);
+            vertical-align: middle;
+        }
+
+    .admin-name {
+        font-weight: 700;
+        color: var(--color-primary-dark);
+        font-size: 17px;
+        display: block;
+    }
+
+    /* Status Styling */
+    .status-badge {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .status-active {
+        background-color: var(--color-success-light);
+        color: var(--color-success);
+    }
+
+    .status-inactive {
+        background-color: var(--color-danger-light);
+        color: var(--color-danger);
+    }
+
+    .admin-icon {
+        background: var(--color-primary-light);
+        color: var(--color-primary);
+        width: 40px;
+        height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        margin-right: 12px;
+    }
+
+    .badge-assigned {
+        background-color: #60a5fa;
+        color: #fff;
+        font-weight: 600;
+        padding: 6px 14px;
+        border-radius: 20px;
+    }
+
+    .badge-notassigned {
+        background-color: #94a3b8;
+        color: #fff;
+        font-weight: 600;
+        padding: 6px 14px;
+        border-radius: 20px;
+    }
+
+    /* Action Buttons Group */
+    .action-group {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+    }
+
+    .btn-toggle-clean {
+        background-color: #f1f5f9;
+        color: var(--color-text-muted);
+        padding: 10px 16px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 13px;
+        border: 1px solid var(--color-border);
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+        .btn-toggle-clean:hover {
+            background-color: var(--color-primary-light);
+            color: var(--color-primary);
+        }
+
+    .btn-delete-clean {
+        background-color: var(--color-danger-light);
+        color: var(--color-danger);
+        padding: 10px 18px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 13px;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+        .btn-delete-clean:hover {
+            background-color: var(--color-danger);
+            color: #fff;
+        }
+
+    button.btn-dark {
+        background-color: var(--color-primary);
+        border-radius: var(--radius);
+        font-weight: 700;
+        padding: 12px 25px;
+        border: none;
+    }
+
+    .form-control-clean {
+        background: var(--color-primary-light);
+        border: 2px solid var(--color-primary);
+        border-radius: 18px;
+        padding: 14px 18px;
+        width: 100%;
+        font-weight: 600;
+    }
+</style>
+
+<div class="p-4">
+    <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+        <div>
+            <h2 class="fw-bold" style="letter-spacing: -1px;">Hospital Admins</h2>
+            <p class="text-muted m-0">Manage hospital-level accounts and their system access.</p>
+        </div>
+        <button class="btn btn-dark shadow-sm text-white" data-bs-toggle="modal" data-bs-target="#addAdminModal">
+            <i class="fa fa-user-plus me-2"></i> Add New Admin
+        </button>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success border-0 shadow-sm mb-4" style="border-radius: 15px;">
+            <i class="fa fa-check-circle me-2"></i> @TempData["Success"]
+        </div>
+    }
+
+    <div class="table-container">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Admin Name</th>
+                    <th>Email</th>
+                    <th>Hospital</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var admin in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <span class="admin-icon"><i class="fa fa-user"></i></span>
+                                    <span class="admin-name">@admin.Username</span>
+                                </div>
+                            </td>
+                            <td class="text-muted">@admin.Email</td>
+                            <td>
+                                @if (admin.Hospital != null)
+                                {
+                                    <span class="badge-assigned"><i class="fa fa-building me-1"></i> @admin.Hospital.HospitalName</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-notassigned">Not Assigned</span>
+                                }
+                            </td>
+                            <td>
+                                @if (admin.IsActive == true)
+                                {
+                                    <span class="status-badge status-active"><i class="fa fa-check-circle"></i> Active</span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge status-inactive"><i class="fa fa-times-circle"></i> Inactive</span>
+                                }
+                            </td>
+                            <td style="text-align: right;">
+                                <div class="action-group">
+                                    <a href="@Url.Action("ToggleAdminStatus", "SuperAdmin", new { id = admin.UserID })"
+                                       class="btn-toggle-clean" title="Toggle Access">
+                                        <i class="fa @(admin.IsActive == true ? "fa-toggle-on text-success" : "fa-toggle-off")"></i>
+                                        @(admin.IsActive == true ? "Deactivate" : "Activate")
+                                    </a>
+                                    <a href="@Url.Action("DeleteAdmin", "SuperAdmin", new { id = admin.UserID })"
+                                       onclick="return confirm('Delete this admin?');"
+                                       class="btn-delete-clean">
+                                        <i class="fa fa-trash-alt"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="5" class="text-center py-5 text-muted">No admins found.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@* --- MODAL CODE --- *@
+<div class="modal fade" id="addAdminModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content shadow-lg">
+            <div class="modal-header border-0 pt-4 px-4">
+                <h5 class="fw-bold m-0">Register New Admin</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                @using (Html.BeginForm("CreateHospitalAdmin", "SuperAdmin", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <label class="small fw-bold">Select Hospital</label>
+                        @Html.DropDownList("HospitalID", (SelectList)ViewBag.Hospitals, "-- Select Hospital --", new { @class = "form-control-clean", required = "required" })
+                    </div>
+                    <div class="mb-3">
+                        <label class="small fw-bold">Admin Username</label>
+                        <input type="text" name="Username" class="form-control-clean" placeholder="Username" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="small fw-bold">Email Address</label>
+                        <input type="email" name="Email" class="form-control-clean" placeholder="Email" required />
+                    </div>
+                    <div class="mb-4">
+                        <label class="small fw-bold">Password</label>
+                        <input type="password" name="Password" class="form-control-clean" placeholder="Password" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-3 fw-bold" style="background-color: var(--color-primary); border-radius: var(--radius);">
+                        Register Admin Account
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,54 @@
+﻿@model IEnumerable<LifeCare_HMS.Models.Department>
+
+@{
+    ViewBag.Title = "Our Departments";
+    Layout = "~/Views/Shared/HospitalLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-dark"><i class="fa fa-sitemap text-primary me-2"></i> Hospital Departments</h2>
+        <span class="badge bg-primary px-3 py-2 rounded-pill">Total: @Model.Count()</span>
+    </div>
+
+    <div class="row g-4">
+        @if (!Model.Any())
+        {
+            <div class="col-12">
+                <div class="alert alert-info border-0 shadow-sm p-5 text-center" style="border-radius: 20px;">
+                    <i class="fa fa-info-circle fa-3x mb-3"></i>
+                    <h4>No Departments Found</h4>
+                    <p class="m-0">Please contact Super Admin to assign departments to your hospital.</p>
+                </div>
+            </div>
+        }
+        else
+        {
+            foreach (var item in Model)
+            {
+                <div class="col-md-4">
+                    <div class="card shadow-sm border-0 h-100" style="border-radius: 20px; transition: transform 0.3s ease;">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                                    <i class="fa fa-hospital-user"></i>
+                                </div>
+                                <h5 class="fw-bold m-0 ms-3">@item.DeptName</h5>
+                            </div>
+                            <p class="text-muted small mb-0">Status: <span class="text-success fw-bold">● Active</span></p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 pb-4 px-4">
+                            <button class="btn btn-sm btn-outline-primary w-100 rounded-pill">View Staff</button>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+<style>
+    .card:hover {
+        transform: translateY(-5px);
+    }
+</style>

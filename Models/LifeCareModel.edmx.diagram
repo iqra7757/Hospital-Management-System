@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="79e6154b4c464dcd8ec699f122c01db6" Name="Diagram1">
+        <EntityTypeShape EntityType="HMS_DBModel.Appointment" Width="1.5" PointX="10.5" PointY="9.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="HMS_DBModel.Attendance" Width="1.5" PointX="7.5" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="HMS_DBModel.Billing" Width="1.5" PointX="10.5" PointY="13.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="HMS_DBModel.Department" Width="1.5" PointX="3" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="HMS_DBModel.Hospital" Width="1.5" PointX="0.75" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="HMS_DBModel.LabReport" Width="1.5" PointX="15.75" PointY="11" IsExpanded="true" />
+        <EntityTypeShape EntityType="HMS_DBModel.MedicalRecord" Width="1.5" PointX="13.5" PointY="10.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="HMS_DBModel.Patient" Width="1.5" PointX="8.25" PointY="13.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="HMS_DBModel.Role" Width="1.5" PointX="3.75" PointY="15.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="HMS_DBModel.Shift" Width="1.5" PointX="3" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="HMS_DBModel.Staff" Width="1.5" PointX="5.25" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="HMS_DBModel.StaffShift" Width="1.5" PointX="7.5" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="HMS_DBModel.User" Width="1.5" PointX="6" PointY="12.75" IsExpanded="true" />
+        <AssociationConnector Association="HMS_DBModel.FK__Appointme__Docto__6D0D32F4" ManuallyRouted="false" />
+        <AssociationConnector Association="HMS_DBModel.FK__Appointme__Patie__6C190EBB" ManuallyRouted="false" />
+        <AssociationConnector Association="HMS_DBModel.FK__Attendanc__Staff__656C112C" ManuallyRouted="false" />
+        <AssociationConnector Association="HMS_DBModel.FK__Billing__Patient__787EE5A0" ManuallyRouted="false" />
+        <AssociationConnector Association="HMS_DBModel.FK__Departmen__Hospi__5070F446" ManuallyRouted="false" />
+        <AssociationConnector Association="HMS_DBModel.FK__Staff__DeptID__5AEE82B9" ManuallyRouted="false" />
+        <AssociationConnector Association="HMS_DBModel.FK__Shifts__Hospital__5EBF139D" ManuallyRouted="false" />
+        <AssociationConnector Association="HMS_DBModel.FK__Users__HospitalI__5629CD9C" ManuallyRouted="false" />
+        <AssociationConnector Association="HMS_DBModel.FK__LabReport__Recor__75A278F5" ManuallyRouted="false" />
+        <AssociationConnector Association="HMS_DBModel.FK__MedicalRe__Docto__71D1E811" ManuallyRouted="false" />
+        <AssociationConnector Association="HMS_DBModel.FK__MedicalRe__Patie__70DDC3D8" ManuallyRouted="false" />
+        <AssociationConnector Association="HMS_DBModel.FK__Patients__UserID__693CA210" ManuallyRouted="false" />
+        <AssociationConnector Association="HMS_DBModel.FK__Users__RoleID__5535A963" ManuallyRouted="false" />
+        <AssociationConnector Association="HMS_DBModel.FK__StaffShif__Shift__628FA481" ManuallyRouted="false" />
+        <AssociationConnector Association="HMS_DBModel.FK__Staff__UserID__59FA5E80" ManuallyRouted="false" />
+        <AssociationConnector Association="HMS_DBModel.FK__StaffShif__Staff__619B8048" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

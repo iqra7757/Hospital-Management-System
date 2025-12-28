@@ -1,0 +1,105 @@
+﻿@model IEnumerable<LifeCare_HMS.Models.Department>
+
+@{
+    ViewBag.Title = "Manage Departments";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // Super Admin Layout
+}
+
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0"><i class="fa fa-sitemap me-2"></i> Hospital Departments</h4>
+                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addDeptModal">
+                        <i class="fa fa-plus me-1"></i> Add New Department
+                    </button>
+                </div>
+                <div class="card-body">
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show text-center">
+                            <strong>Success!</strong> @TempData["Success"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Hospital Name</th>
+                                    <th>Department Name</th>
+                                    <th class="text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model != null && Model.Any())
+                                {
+                                    int count = 1;
+                                    foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>@count</td>
+                                            <td>
+                                                <span class="badge bg-info text-dark">
+                                                    <i class="fa fa-hospital me-1"></i> @(item.Hospital != null ? item.Hospital.HospitalName : "No Hospital")
+                                                </span>
+                                            </td>
+                                            <td><strong class="text-secondary">@item.DeptName</strong></td>
+                                            <td class="text-center">
+                                                <a href="@Url.Action("DeleteDepartment", "SuperAdmin", new { id = item.DeptID })"
+                                                   class="btn btn-outline-danger btn-sm"
+                                                   onclick="return confirm('Are you sure you want to delete @item.DeptName?')">
+                                                    <i class="fa fa-trash"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        count++;
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="4" class="text-center text-muted py-4">No departments found.</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="addDeptModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title font-weight-bold text-primary">Register New Department</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            @using (Html.BeginForm("CreateDepartment", "SuperAdmin", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Select Hospital</label>
+                        @Html.DropDownList("HospitalID", (SelectList)ViewBag.HospitalID, "-- Choose Hospital --", new { @class = "form-select", required = "required" })
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Department Name</label>
+                        <input type="text" name="DeptName" class="form-control" placeholder="e.g. Cardiology, OPD, ICU" required />
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary px-4">Save Department</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>

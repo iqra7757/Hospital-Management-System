@@ -1,0 +1,69 @@
+﻿@model LifeCare_HMS.Models.Hospital
+
+@{
+    ViewBag.Title = "Hospital Profile";
+    // یہاں ہسپتال ایڈمن کی لے آؤٹ کا پاتھ دیں
+    Layout = "~/Views/Shared/HospitalLayout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white p-3">
+                    <h5 class="mb-0"><i class="fas fa-hospital me-2"></i> Update Hospital Profile</h5>
+                </div>
+                <div class="card-body p-4">
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show">
+                            <i class="fas fa-check-circle me-2"></i> @TempData["Success"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    @using (Html.BeginForm("UpdateHospitalProfile", "HospitalAdmin", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        @Html.HiddenFor(m => m.HospitalID)
+
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Hospital Name</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-building"></i></span>
+                                    @Html.TextBoxFor(m => m.HospitalName, new { @class = "form-control", placeholder = "Enter name", required = "required" })
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Registration Number</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-id-card"></i></span>
+                                    @Html.TextBoxFor(m => m.RegistrationNumber, new { @class = "form-control bg-light", @readonly = "readonly" })
+                                </div>
+                                <small class="text-danger">* This field is locked. Contact Super Admin to change.</small>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Hospital Address</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span>
+                                    @Html.TextAreaFor(m => m.Address, new { @class = "form-control", rows = "3", placeholder = "Full Address" })
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">
+                                    <i class="fas fa-save me-2"></i> Update My Hospital Details
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

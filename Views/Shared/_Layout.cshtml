@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - MediCloud ERP</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --sidebar-bg: #1e1e2d;
+            --main-bg: #f4f7fe;
+            --accent-color: #4e73df;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--main-bg);
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 250px;
+            background: var(--sidebar-bg);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+            .sidebar.collapsed {
+                margin-left: -250px;
+            }
+
+        .sidebar-header {
+            padding: 25px 20px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            background: rgba(0,0,0,0.2);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.7);
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: 0.2s;
+            border-left: 4px solid transparent;
+        }
+
+            .nav-link:hover, .nav-link.active {
+                color: white;
+                background: rgba(255,255,255,0.1);
+                border-left: 4px solid var(--accent-color);
+            }
+
+            .nav-link i {
+                margin-right: 15px;
+                width: 20px;
+            }
+
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+        }
+
+        .top-nav {
+            background: white;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        #sidebarToggle {
+            background: #f8f9fc;
+            border: none;
+            color: var(--sidebar-bg);
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-right: 15px;
+        }
+
+            #sidebarToggle:hover {
+                background: #eaecf4;
+            }
+
+        .main-body {
+            padding: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <i class="fa fa-hospital-user me-2"></i> MediCloud
+        </div>
+        <nav class="mt-4 flex-grow-1">
+            <a href="@Url.Action("Dashboard", "SuperAdmin")" class="nav-link @(ViewContext.RouteData.Values["action"].ToString() == "Dashboard" ? "active" : "")">
+                <i class="fa fa-tachometer-alt"></i> Dashboard
+            </a>
+
+            <a href="@Url.Action("HospitalsList", "SuperAdmin")" class="nav-link @(ViewContext.RouteData.Values["action"].ToString() == "HospitalsList" ? "active" : "")">
+                <i class="fa fa-hospital"></i> All Hospitals
+            </a>
+
+            <a href="@Url.Action("ManageDepartments", "SuperAdmin")" class="nav-link @(ViewContext.RouteData.Values["action"].ToString() == "ManageDepartments" ? "active" : "")">
+                <i class="fa fa-sitemap"></i> Manage Departments
+            </a>
+
+            <a href="@Url.Action("AllAdminsList", "SuperAdmin")" class="nav-link @(ViewContext.RouteData.Values["action"].ToString() == "AllAdminsList" ? "active" : "")">
+                <i class="fa fa-user-shield"></i> Admins
+            </a>
+        </nav>
+        <div class="pb-4">
+            <a href="@Url.Action("Logout", "Account")" class="nav-link text-danger">
+                <i class="fa fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <div class="top-nav">
+            <div class="d-flex align-items-center">
+                <button id="sidebarToggle">
+                    <i class="fa fa-bars"></i>
+                </button>
+                <h5 class="m-0 text-dark d-none d-md-block">Welcome, <span class="text-primary fw-bold">@Session["UserName"]</span></h5>
+            </div>
+            <span class="badge bg-primary px-3 py-2 rounded-pill">Super Admin</span>
+        </div>
+
+        <div class="main-body">
+            @RenderBody()
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $("#sidebarToggle").click(function () {
+                $("#sidebar").toggleClass("collapsed");
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+﻿@{
+    ViewBag.Title = "Analytics Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style id="theme-style">
+    /* Default Variables */
+    :root {
+        --primary: #4361ee;
+        --secondary: #3f3f5f;
+        --bg-color: #f8fafc;
+        --card-bg: #ffffff;
+        --text-color: #1e293b;
+        --accent: #e2e8f0;
+    }
+
+    body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+    }
+
+    .banner-card {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        border-radius: 40px;
+        padding: 60px 40px;
+        color: white;
+        margin-bottom: 40px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stat-box {
+        background: var(--card-bg);
+        border-radius: 30px;
+        padding: 40px;
+        text-align: center;
+        border: 1px solid var(--accent);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+        transition: all 0.3s ease;
+    }
+
+        .stat-box:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.08);
+        }
+
+    .theme-picker-btn {
+        background: var(--card-bg);
+        border: 2px solid var(--primary);
+        color: var(--text-color);
+        padding: 12px 25px;
+        border-radius: 15px;
+        font-weight: 700;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .theme-dot {
+        height: 18px;
+        width: 18px;
+        border-radius: 6px;
+        display: inline-block;
+        margin-right: 12px;
+        vertical-align: middle;
+    }
+
+    .dropdown-menu {
+        max-height: 400px;
+        overflow-y: auto;
+        border-radius: 20px;
+        padding: 10px;
+        border: none;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+</style>
+
+<div class="container-fluid p-4">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="fw-bold m-0" style="letter-spacing:-1.5px;">System Analytics</h1>
+            <p class="text-muted fs-5">Personalize your experience with custom themes.</p>
+        </div>
+
+        <div class="dropdown">
+            <button class="theme-picker-btn dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                <i class="fa fa-paint-brush me-2"></i> Customize Theme
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end border-0 shadow">
+                <li class="dropdown-header fw-bold text-uppercase small">Professional</li>
+                <li><a class="dropdown-item py-2" href="#" onclick="changeTheme('classic')"><span class="theme-dot" style="background:#4361ee"></span>Classic Blue</a></li>
+                <li><a class="dropdown-item py-2" href="#" onclick="changeTheme('midnight')"><span class="theme-dot" style="background:#0f172a"></span>Midnight Dark</a></li>
+                <li><a class="dropdown-item py-2" href="#" onclick="changeTheme('graphite')"><span class="theme-dot" style="background:#4b5563"></span>Modern Graphite</a></li>
+
+                <li><hr class="dropdown-divider"></li>
+                <li class="dropdown-header fw-bold text-uppercase small">Vibrant</li>
+                <li><a class="dropdown-item py-2" href="#" onclick="changeTheme('royal')"><span class="theme-dot" style="background:#7209b7"></span>Royal Purple</a></li>
+                <li><a class="dropdown-item py-2" href="#" onclick="changeTheme('emerald')"><span class="theme-dot" style="background:#10b981"></span>Emerald Garden</a></li>
+                <li><a class="dropdown-item py-2" href="#" onclick="changeTheme('crimson')"><span class="theme-dot" style="background:#dc2626"></span>Crimson Red</a></li>
+
+                <li><hr class="dropdown-divider"></li>
+                <li class="dropdown-header fw-bold text-uppercase small">Soft & Pastel</li>
+                <li><a class="dropdown-item py-2" href="#" onclick="changeTheme('sakura')"><span class="theme-dot" style="background:#ffb7c5"></span>Sakura Pink</a></li>
+                <li><a class="dropdown-item py-2" href="#" onclick="changeTheme('ocean')"><span class="theme-dot" style="background:#0ea5e9"></span>Ocean Breeze</a></li>
+                <li><a class="dropdown-item py-2" href="#" onclick="changeTheme('lavender')"><span class="theme-dot" style="background:#a78bfa"></span>Soft Lavender</a></li>
+                <li><a class="dropdown-item py-2" href="#" onclick="changeTheme('gold')"><span class="theme-dot" style="background:#d97706"></span>Golden Hour</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="banner-card">
+        <h1 class="display-4 fw-black">Welcome to MediCloud</h1>
+        <p class="fs-4 opacity-75 fw-medium">Monitoring @ViewBag.TotalHospitals hospitals across the national network.</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="stat-box">
+                <div class="mb-3"><i class="fa fa-hospital fa-3x" style="color:var(--primary)"></i></div>
+                <div class="text-muted small fw-bold text-uppercase tracking-wider">Total Hospitals</div>
+                <h1 class="display-3 fw-bold">@ViewBag.TotalHospitals</h1>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-box">
+                <div class="mb-3"><i class="fa fa-check-circle fa-3x text-success"></i></div>
+                <div class="text-muted small fw-bold text-uppercase tracking-wider">Active Status</div>
+                <h1 class="display-3 fw-bold">@ViewBag.ActiveHospitals</h1>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-box">
+                <div class="mb-3"><i class="fa fa-sitemap fa-3x text-info"></i></div>
+                <div class="text-muted small fw-bold text-uppercase tracking-wider">Total Departments</div>
+                <h1 class="display-3 fw-bold">@ViewBag.TotalDepartments</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function changeTheme(themeName) {
+        const root = document.documentElement;
+
+        const themes = {
+            classic: { pri: '#4361ee', sec: '#3f3f5f', bg: '#f8fafc', txt: '#1e293b', crd: '#ffffff', acc: '#e2e8f0' },
+            midnight: { pri: '#38bdf8', sec: '#1e293b', bg: '#0f172a', txt: '#f1f5f9', crd: '#1e293b', acc: '#334155' },
+            graphite: { pri: '#6b7280', sec: '#111827', bg: '#f3f4f6', txt: '#111827', crd: '#ffffff', acc: '#d1d5db' },
+            royal: { pri: '#7209b7', sec: '#3c096c', bg: '#f3e8ff', txt: '#3c096c', crd: '#ffffff', acc: '#e9d5ff' },
+            emerald: { pri: '#10b981', sec: '#064e3b', bg: '#f0fdf4', txt: '#064e3b', crd: '#ffffff', acc: '#dcfce7' },
+            crimson: { pri: '#dc2626', sec: '#7f1d1d', bg: '#fef2f2', txt: '#7f1d1d', crd: '#ffffff', acc: '#fee2e2' },
+            sakura: { pri: '#db2777', sec: '#831843', bg: '#fff1f2', txt: '#831843', crd: '#ffffff', acc: '#ffe4e6' },
+            ocean: { pri: '#0284c7', sec: '#0c4a6e', bg: '#f0f9ff', txt: '#0c4a6e', crd: '#ffffff', acc: '#e0f2fe' },
+            lavender: { pri: '#8b5cf6', sec: '#4c1d95', bg: '#f5f3ff', txt: '#4c1d95', crd: '#ffffff', acc: '#ede9fe' },
+            gold: { pri: '#d97706', sec: '#78350f', bg: '#fffbeb', txt: '#78350f', crd: '#ffffff', acc: '#fef3c7' }
+        };
+
+        const t = themes[themeName];
+        root.style.setProperty('--primary', t.pri);
+        root.style.setProperty('--secondary', t.sec);
+        root.style.setProperty('--bg-color', t.bg);
+        root.style.setProperty('--text-color', t.txt);
+        root.style.setProperty('--card-bg', t.crd);
+        root.style.setProperty('--accent', t.acc);
+
+        localStorage.setItem('selectedTheme', themeName);
+    }
+
+    window.onload = () => {
+        const saved = localStorage.getItem('selectedTheme');
+        if (saved) changeTheme(saved);
+    }
+</script>

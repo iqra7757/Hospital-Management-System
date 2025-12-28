@@ -1,0 +1,149 @@
+﻿@{
+    ViewBag.Title = "Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCloud ERP | Login</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        .brand-header {
+            position: absolute;
+            top: 30px;
+            left: 40px;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+        }
+
+            .brand-header i {
+                margin-right: 15px;
+                font-size: 30px;
+            }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 50px 40px;
+            width: 450px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+
+            .login-card h1 {
+                color: #2c3e50;
+                font-size: 32px;
+                margin-bottom: 30px;
+                font-weight: 600;
+            }
+
+        .custom-input {
+            background: rgba(255, 255, 255, 0.9) !important;
+            border-radius: 15px !important;
+            border: 1px solid #ddd !important;
+            padding: 15px 20px !important;
+            margin-bottom: 15px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+            .custom-input:focus {
+                box-shadow: 0 0 10px rgba(74, 144, 226, 0.3) !important;
+                border-color: #4A90E2 !important;
+            }
+
+        .btn-login {
+            background: #4A90E2;
+            color: white;
+            border-radius: 50px;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.4);
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+            .btn-login:hover {
+                transform: translateY(-3px);
+                background: #357ABD;
+            }
+
+        .error-msg {
+            background: #fee2e2;
+            color: #ef4444;
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            border: 1px solid #fecaca;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="brand-header">
+        <i class="fa fa-hand-holding-medical"></i> MediCloud ERP
+    </div>
+
+    <div class="login-card">
+        <h1>Welcome Back</h1>
+
+        @* Error Display *@
+        @if (ViewBag.Error != null)
+        {
+            <div class="error-msg">
+                <i class="fa fa-exclamation-circle me-1"></i> @ViewBag.Error
+            </div>
+        }
+
+        <form action="@Url.Action("Login","Account")" method="post">
+            @Html.AntiForgeryToken() @* سیکیورٹی کے لیے لازمی ہے *@
+
+            <div class="text-start mb-1 px-2"><label class="small fw-bold text-secondary">Email Address</label></div>
+            <input type="email" name="Email" class="form-control custom-input" placeholder="admin@medicloud.com" required>
+
+            <div class="text-start mb-1 px-2"><label class="small fw-bold text-secondary">Password</label></div>
+            <input type="password" name="Password" class="form-control custom-input" placeholder="••••••••" required>
+
+            <button type="submit" class="btn btn-login">Sign In</button>
+        </form>
+
+        <div class="footer-text mt-4">
+            <p class="text-muted small mb-0">&copy; 2025 MediCloud ERP System</p>
+            <p class="text-secondary tiny" style="font-size: 10px;">Secure Healthcare Environment</p>
+        </div>
+    </div>
+
+</body>
+</html>

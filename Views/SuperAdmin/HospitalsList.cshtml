@@ -1,0 +1,297 @@
+﻿@model IEnumerable<LifeCare_HMS.Models.Hospital>
+@{ 
+
+    Layout = "~/Views/Shared/HospitalLayout.cshtml";
+}
+
+<style>
+    :root {
+        --color-primary: #2563eb; /* Blue */
+        --color-primary-light: #dbeafe; /* Light Blue */
+        --color-primary-dark: #1e40af;
+        --color-danger: #ef4444; /* Red */
+        --color-danger-light: #fee2e2;
+        --color-success: #16a34a; /* Green */
+        --color-success-light: #dcfce7;
+        --color-background: #f0f4f8;
+        --color-table-bg: #ffffff;
+        --color-border: #e2e8f0;
+        --color-text-primary: #1e293b;
+        --color-text-muted: #64748b;
+        --color-row-hover: #f0f9ff;
+        --radius: 14px;
+        --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        font-family: var(--font-family);
+        background: var(--color-background);
+    }
+
+    .table-container {
+        background: var(--color-table-bg);
+        border-radius: var(--radius);
+        box-shadow: 0 8px 16px rgb(37 99 235 / 0.15);
+        overflow-x: auto;
+        margin-top: 28px;
+        padding: 1.2rem 1rem;
+        border: 1.5px solid var(--color-border);
+    }
+
+    table.custom-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 16px;
+        font-size: 15px;
+        min-width: 900px;
+    }
+
+    .custom-table thead tr th {
+        text-align: left;
+        font-weight: 700;
+        color: var(--color-primary-dark);
+        text-transform: uppercase;
+        font-size: 13px;
+        padding: 18px 24px;
+        background-color: var(--color-primary-light);
+        border-radius: var(--radius) var(--radius) 0 0;
+        letter-spacing: 0.12em;
+    }
+
+    .custom-table tbody tr {
+        background: var(--color-table-bg);
+        box-shadow: 0 4px 10px rgb(37 99 235 / 0.07);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-radius: var(--radius);
+    }
+
+        .custom-table tbody tr:hover {
+            background-color: var(--color-row-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgb(37 99 235 / 0.2);
+        }
+
+        .custom-table tbody tr td {
+            padding: 18px 24px;
+            color: var(--color-text-primary);
+            vertical-align: middle;
+        }
+
+    .h-name {
+        font-weight: 700;
+        color: var(--color-primary-dark);
+        font-size: 17px;
+        display: block;
+    }
+
+    .h-reg {
+        font-family: monospace;
+        color: var(--color-primary);
+        background: var(--color-primary-light);
+        padding: 6px 14px;
+        border-radius: 14px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .added-date {
+        font-size: 13px;
+        color: var(--color-text-muted);
+        font-style: italic;
+        display: block;
+    }
+
+    /* Status Badges */
+    .status-badge {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .status-active {
+        background-color: var(--color-success-light);
+        color: var(--color-success);
+    }
+
+    .status-inactive {
+        background-color: var(--color-danger-light);
+        color: var(--color-danger);
+    }
+
+    /* Action Buttons */
+    .action-group {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .btn-toggle-status {
+        background-color: #f1f5f9;
+        color: var(--color-text-muted);
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 13px;
+        text-decoration: none;
+        transition: 0.3s;
+        border: 1px solid var(--color-border);
+    }
+
+        .btn-toggle-status:hover {
+            background: var(--color-primary-light);
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+    .btn-delete-clean {
+        background-color: var(--color-danger-light);
+        color: var(--color-danger);
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 13px;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+        .btn-delete-clean:hover {
+            background-color: var(--color-danger);
+            color: #fff;
+            text-decoration: none;
+        }
+
+    /* New Hospital Button */
+    .btn-main {
+        background-color: var(--color-primary);
+        color: white;
+        border: none;
+        border-radius: var(--radius);
+        font-weight: 700;
+        padding: 12px 25px;
+        transition: 0.3s;
+    }
+
+        .btn-main:hover {
+            background-color: var(--color-primary-dark);
+            box-shadow: 0 6px 20px rgb(37 99 235 / 0.4);
+            color: white;
+        }
+
+    /* Modal Form Styling */
+    .form-control-clean {
+        background: var(--color-primary-light);
+        border: 2px solid var(--color-primary);
+        border-radius: 12px;
+        padding: 12px;
+        width: 100%;
+        margin-top: 5px;
+        font-weight: 600;
+    }
+</style>
+
+<div class="p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h2 class="fw-bold m-0" style="letter-spacing: -1px; color: var(--color-text-primary);">Hospitals Management</h2>
+            <p class="text-muted m-0">Review, toggle status, or remove healthcare facilities.</p>
+        </div>
+        <button class="btn btn-main shadow-sm" data-bs-toggle="modal" data-bs-target="#addHospitalModal">
+            <i class="fa fa-plus-circle me-2"></i> Register New Hospital
+        </button>
+    </div>
+
+    <div class="table-container">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Hospital Details</th>
+                    <th>Reg. Number</th>
+                    <th>Status</th>
+                    <th>Location</th>
+                    <th style="text-align: right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <span class="h-name">@item.HospitalName</span>
+                                <span class="added-date">Added: @(item.CreatedAt != null ? Convert.ToDateTime(item.CreatedAt).ToString("dd MMM yyyy") : "N/A")</span>
+                            </td>
+                            <td><span class="h-reg">@item.RegistrationNumber</span></td>
+                            <td>
+                                @if (item.IsActive == true)
+                                {
+                                    <span class="status-badge status-active"><i class="fa fa-check-circle"></i> Active</span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge status-inactive"><i class="fa fa-times-circle"></i> Inactive</span>
+                                }
+                            </td>
+                            <td class="text-muted">@item.Address</td>
+                            <td style="text-align: right;">
+                                <div class="action-group">
+                                    @* Toggle Button *@
+                                    <a href="@Url.Action("ToggleHospitalStatus", "SuperAdmin", new { id = item.HospitalID })"
+                                       class="btn-toggle-status">
+                                        <i class="fa @(item.IsActive == true ? "fa-toggle-on text-success" : "fa-toggle-off")"></i>
+                                        @(item.IsActive == true ? "Deactivate" : "Activate")
+                                    </a>
+
+                                    @* Delete Button *@
+                                    <a href="@Url.Action("DeleteHospital", "SuperAdmin", new { id = item.HospitalID })"
+                                       onclick="return confirm('Remove this hospital?');"
+                                       class="btn-delete-clean">
+                                        <i class="fa fa-trash-alt"></i> Delete
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="5" class="text-center py-5 text-muted">No records found.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal fade" id="addHospitalModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+            <div class="modal-header border-0 pt-4 px-4">
+                <h5 class="fw-bold m-0" style="color: var(--color-primary-dark);">Register New Hospital</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                @using (Html.BeginForm("AddHospital", "SuperAdmin", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <label class="small fw-bold">Hospital Name</label>
+                        <input type="text" name="HospitalName" class="form-control-clean" placeholder="Enter Name" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="small fw-bold">Registration Number</label>
+                        <input type="text" name="RegistrationNumber" class="form-control-clean" placeholder="Enter Reg #" required />
+                    </div>
+                    <div class="mb-4">
+                        <label class="small fw-bold">Address</label>
+                        <textarea name="Address" class="form-control-clean" rows="3" placeholder="Enter Address" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-main w-100 py-3">Confirm & Save</button>
+                }
+            </div>
+        </div>
+    </div>
+</div>

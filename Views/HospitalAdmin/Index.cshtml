@@ -1,0 +1,144 @@
+﻿@{
+    ViewBag.Title = "Hospital Dashboard";
+    Layout = "~/Views/Shared/HospitalLayout.cshtml";
+}
+
+<style id="dynamic-theme">
+    :root {
+        --primary-gradient: linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%);
+        --accent-color: #4361ee;
+        --card-bg: #ffffff;
+        --text-main: #1e293b;
+    }
+
+    body {
+        transition: all 0.3s ease;
+        background-color: #f1f5f9;
+        color: var(--text-main);
+    }
+
+    .theme-card {
+        background: var(--primary-gradient) !important;
+        color: var(--text-main) !important;
+        border-radius: 20px;
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .stat-card {
+        background: var(--card-bg) !important;
+        border-left: 5px solid var(--accent-color) !important;
+        border-radius: 20px;
+        transition: all 0.3s ease;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+    .icon-box-theme {
+        background: rgba(67, 97, 238, 0.1) !important;
+        color: var(--accent-color) !important;
+    }
+
+    .btn-theme-selector {
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 50px;
+        padding: 5px 15px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+        .btn-theme-selector:hover {
+            background: #f8f9fa;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+</style>
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0 p-5 mb-4 theme-card text-center">
+        <h4 class="text-muted mb-1 opacity-75">Welcome back, Admin</h4>
+        <h1 class="display-4 fw-bold mb-2" style="color: var(--accent-color);">@ViewBag.AdminName</h1>
+        <p class="lead mb-4">You are currently managing <strong>@ViewBag.HospitalName</strong></p>
+
+        <div class="d-flex gap-3 justify-content-center align-items-center flex-wrap">
+            <span class="badge bg-success p-2 px-4 rounded-pill shadow-sm">
+                <i class="fa fa-check-circle me-1"></i> System Online
+            </span>
+
+            <div class="dropdown">
+                <button class="btn btn-theme-selector dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                    <i class="fa fa-palette me-2 text-primary"></i> Change Theme
+                </button>
+                <ul class="dropdown-menu shadow border-0 p-2" style="border-radius: 15px; min-width: 200px;">
+                    <li><h6 class="dropdown-header">Light Themes</h6></li>
+                    <li><a class="dropdown-item rounded-3" href="javascript:void(0)" onclick="updateHospitalTheme('classic')">🔵 Classic Blue</a></li>
+                    <li><a class="dropdown-item rounded-3" href="javascript:void(0)" onclick="updateHospitalTheme('emerald')">🟢 Emerald Green</a></li>
+                    <li><a class="dropdown-item rounded-3" href="javascript:void(0)" onclick="updateHospitalTheme('sakura')">🌸 Sakura Pink</a></li>
+                    <li><a class="dropdown-item rounded-3" href="javascript:void(0)" onclick="updateHospitalTheme('sunset')">🟠 Sunset Orange</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><h6 class="dropdown-header">Dark Themes</h6></li>
+                    <li><a class="dropdown-item rounded-3" href="javascript:void(0)" onclick="updateHospitalTheme('midnight')">🌑 Midnight Dark</a></li>
+                    <li><a class="dropdown-item rounded-3" href="javascript:void(0)" onclick="updateHospitalTheme('forest')">🌲 Deep Forest</a></li>
+                    <li><a class="dropdown-item rounded-3" href="javascript:void(0)" onclick="updateHospitalTheme('royal')">💜 Royal Purple</a></li>
+                    <li><a class="dropdown-item rounded-3" href="javascript:void(0)" onclick="updateHospitalTheme('steel')">🔘 Steel Grey</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0 p-4 h-100 stat-card">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-muted fw-bold text-uppercase small tracking-wider">Total Departments</h6>
+                        <h2 class="display-6 fw-bold m-0">@ViewBag.TotalDepts</h2>
+                    </div>
+                    <div class="icon-box-theme p-4 rounded-4">
+                        <i class="fa fa-sitemap fa-3x"></i>
+                    </div>
+                </div>
+                <hr class="my-3 opacity-10">
+                <a href="@Url.Action("MyDepartments", "HospitalAdmin")" class="text-decoration-none fw-bold" style="color: var(--accent-color);">
+                    Manage All Departments <i class="fa fa-arrow-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function updateHospitalTheme(theme) {
+        const root = document.documentElement;
+        let c = {};
+
+        // Themes Dictionary
+        const themes = {
+            classic: { grad: 'linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%)', acc: '#4361ee', bg: '#f1f5f9', txt: '#1e293b' },
+            emerald: { grad: 'linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%)', acc: '#10b981', bg: '#f0fdf4', txt: '#064e3b' },
+            sakura: { grad: 'linear-gradient(135deg, #ffffff 0%, #fff1f2 100%)', acc: '#db2777', bg: '#fff1f2', txt: '#831843' },
+            sunset: { grad: 'linear-gradient(135deg, #ffffff 0%, #fff7ed 100%)', acc: '#f97316', bg: '#fff7ed', txt: '#7c2d12' },
+            midnight: { grad: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)', acc: '#38bdf8', bg: '#0b0f1a', txt: '#f1f5f9' },
+            forest: { grad: 'linear-gradient(135deg, #064e3b 0%, #022c22 100%)', acc: '#34d399', bg: '#022c22', txt: '#ecfdf5' },
+            royal: { grad: 'linear-gradient(135deg, #4c1d95 0%, #2e1065 100%)', acc: '#a78bfa', bg: '#0f172a', txt: '#f5f3ff' },
+            steel: { grad: 'linear-gradient(135deg, #334155 0%, #0f172a 100%)', acc: '#94a3b8', bg: '#0f172a', txt: '#f8fafc' }
+        };
+
+        c = themes[theme];
+
+        root.style.setProperty('--primary-gradient', c.grad);
+        root.style.setProperty('--accent-color', c.acc);
+        root.style.setProperty('--text-main', c.txt);
+        document.body.style.backgroundColor = c.bg;
+
+        localStorage.setItem('hospital_theme_pref', theme);
+    }
+
+    window.onload = () => {
+        const saved = localStorage.getItem('hospital_theme_pref') || 'classic';
+        updateHospitalTheme(saved);
+    };
+</script>
